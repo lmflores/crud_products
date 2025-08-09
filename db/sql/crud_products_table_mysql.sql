@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS products(
     product_name VARCHAR(100) NOT NULL,
     brand VARCHAR(50) NOT NULL,
     category VARCHAR(80) NOT NULL,
-    description TINYTEXT NOT NULL,
+    description TINYTEXT,
     url_image VARCHAR(500),
     height SMALLINT NOT NULL,
     length SMALLINT NOT NULL,
