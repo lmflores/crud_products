@@ -1,0 +1,163 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+
+const baseURL = "http://127.0.0.1:8000/products/";
+
+function AddProduct() {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    product_name: "",
+    brand: "",
+    category: "",
+    description: "",
+    url_image: "",
+    height: 1,
+    length: 1,
+    width: 1,
+    weight: 0.001,
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: ["height", "length", "width", "weight"].includes(name)
+        ? Number(value)
+        : value,
+    });
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post(baseURL, formData);
+      alert("Producto creado con éxito");
+      navigate("/")
+    } catch (error) {
+      if (error.response) {
+        console.error("Error del servidor:", error.response.data);
+      } else {
+        console.error("Error en la solicitud:", error.message);
+      }
+    }
+  };
+
+  return (
+    <div className="lg:px-32 md:px-16 px-4 pb-10">
+      <h1 className="py-4 mx-auto text-center text-[48px]">Añadir producto</h1>
+
+      <form className="bg-amber-200 grid md:grid-cols-4 gap-y-3 md:gap-8 p-8 items-center" onSubmit={handleSubmit}>
+        <p>Nombre del Producto</p>
+        <input
+          className="p-2 bg-white md:col-span-3 md:col-end-5 rounded-r-lg"
+          name="product_name"
+          placeholder="Nombre del producto"
+          value={formData.product_name}
+          onChange={handleChange}
+          required
+          minLength={3}
+          maxLength={100}
+        />
+        <p>Marca</p>
+        <input
+          className="p-2 bg-white md:col-span-3 md:col-end-5 rounded-r-lg"
+          name="brand"
+          placeholder="Marca"
+          value={formData.brand}
+          onChange={handleChange}
+          required
+          minLength={2}
+          maxLength={50}
+        />
+        <p>Categoría</p>
+        <input
+          className="p-2 bg-white md:col-span-3 md:col-end-5 rounded-r-lg"
+          name="category"
+          placeholder="Categoría"
+          value={formData.category}
+          onChange={handleChange}
+          required
+          minLength={2}
+          maxLength={80}
+        />
+        <p>Descripción</p>
+        <textarea
+          className="p-2 bg-white md:col-span-3 md:col-end-5 min-h-52 md:min-h-36 lg:min-h-24 resize-none rounded-r-lg"
+          name="description"
+          placeholder="Descripción"
+          value={formData.description}
+          onChange={handleChange}
+          maxLength={255}
+        />
+        <p>URL de la Imagen</p>
+        <input
+          className="p-2 bg-white md:col-span-3 md:col-end-5 rounded-r-lg"
+          name="url_image"
+          placeholder="URL de la imagen"
+          value={formData.url_image}
+          onChange={handleChange}
+          maxLength={500}
+        />
+        <p>Altura (cm)</p>
+        <input
+          className="p-2 bg-white md:col-span-3 md:col-end-5 rounded-r-lg"
+          type="number"
+          name="height"
+          placeholder="Altura"
+          value={formData.height}
+          onChange={handleChange}
+          min={1}
+          max={32767}
+          required
+        />
+        <p>Largo (cm)</p>
+        <input
+          className="p-2 bg-white md:col-span-3 md:col-end-5 rounded-r-lg"
+          type="number"
+          name="length"
+          placeholder="Largo"
+          value={formData.length}
+          onChange={handleChange}
+          min={1}
+          max={32767}
+          required
+        />
+        <p>Ancho (cm)</p>
+        <input
+          className="p-2 bg-white md:col-span-3 md:col-end-5 rounded-r-lg"
+          type="number"
+          name="width"
+          placeholder="Ancho"
+          value={formData.width}
+          onChange={handleChange}
+          min={1}
+          max={32767}
+          required
+        />
+        <p>Peso (Kg)</p>
+        <input
+          className='p-2 bg-white md:col-span-3 md:col-end-5 rounded-r-lg'
+          type="number"
+          step="0.001"
+          name="weight"
+          placeholder="Peso"
+          value={formData.weight}
+          onChange={handleChange}
+          min={0.001}
+          max={999.999}
+          required
+        />
+
+        <button 
+            className="bg-yellow-300 col-4 py-4 hover:bg-amber-300 rounded-full focus:outline-2 focus:outline-black"
+            type="submit" 
+            formMethod="post">
+            Crear Producto
+        </button>
+      </form>
+    </div>
+  );
+}
+
+export default AddProduct;
