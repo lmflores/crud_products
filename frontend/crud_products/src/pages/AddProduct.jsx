@@ -150,7 +150,7 @@ function AddProduct() {
         />
 
         <button 
-            className="bg-yellow-300 col-4 py-4 hover:bg-amber-300 rounded-full focus:outline-2 focus:outline-black"
+            className="bg-yellow-300 md:col-4 py-4 mt-5 md:mt-auto hover:bg-amber-300 rounded-full focus:outline-2 focus:outline-black"
             type="submit" 
             formMethod="post">
             Crear Producto

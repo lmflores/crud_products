@@ -6,14 +6,12 @@ import { FaXmark } from 'react-icons/fa6';
 import { FaPencil } from 'react-icons/fa6';
 import { FaEye } from 'react-icons/fa6';
 
-const baseURL = "http://127.0.0.1:8000/products/dashboard/";
-
 function Dashboard() {
   const [data, setData] = useState([]);
 
   useEffect(() => {
     axios
-      .get(baseURL)
+      .get("http://127.0.0.1:8000/products/dashboard/")
       .then((response) => setData(response.data.products))
     }, []);
 
@@ -21,7 +19,7 @@ function Dashboard() {
     if (!window.confirm("¿Seguro que quieres eliminar este producto?")) return;
 
     axios
-      .delete(`http://127.0.0.1:8000/products/${id}`)
+      .delete(`http://127.0.0.1:8000/products/${id}/`)
       .then(() => {
         setData((prevData) => prevData.filter((product) => product.id !== id));
       })
@@ -62,10 +60,10 @@ function Dashboard() {
               </td>
               <td className='px-2'>{product.weight} kg</td>
               <td className='grid grid-flow-col justify-center-safe gap-2 content-center h-20'>
-                <Link to={`/view/${product.id}`}>
+                <Link to={`/view/${product.id}/`}>
                   <FaEye className='text-[30px] p-[4px] bg-blue-200 hover:bg-blue-300 rounded-lg'></FaEye>
                 </Link>
-                <Link to={`/update/${product.id}`}>
+                <Link to={`/update/${product.id}/`}>
                   <FaPencil className='text-[30px] p-[4px] bg-lime-400 hover:bg-lime-500 rounded-lg'></FaPencil>
                 </Link>
                 <button onClick={() => handleDelete(product.id)}>

@@ -10,8 +10,8 @@ function App() {
       <Routes>
         <Route path="/" element={<Dashboard />} />
         <Route path="/new" element={<AddProduct />} />
-        <Route path="/view/:Id" element={<ViewProduct />} />
-        <Route path="/update/:Id" element={<ModifyProduct />} />
+        <Route path="/view/:id" element={<ViewProduct />} />
+        <Route path="/update/:id" element={<ModifyProduct />} />
       </Routes>
     </BrowserRouter>
   );
