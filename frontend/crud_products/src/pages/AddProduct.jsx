@@ -33,7 +33,7 @@ function AddProduct() {
     try {
       await axios.post(baseURL, formData);
       alert("Producto creado con éxito");
-      navigate("/")
+      navigate("/");
     } catch (error) {
       if (error.response) {
         console.error("Error del servidor:", error.response.data);
@@ -47,7 +47,10 @@ function AddProduct() {
     <div className="lg:px-32 md:px-16 px-4 pb-10">
       <h1 className="py-4 mx-auto text-center text-[48px]">Añadir producto</h1>
 
-      <form className="bg-amber-200 grid md:grid-cols-4 gap-y-3 md:gap-8 p-8 items-center" onSubmit={handleSubmit}>
+      <form
+        className="bg-amber-200 grid md:grid-cols-4 gap-y-3 md:gap-8 p-8 items-center"
+        onSubmit={handleSubmit}
+      >
         <p>Nombre del Producto</p>
         <input
           className="p-2 bg-white md:col-span-3 md:col-end-5 rounded-r-lg"
@@ -137,7 +140,7 @@ function AddProduct() {
         />
         <p>Peso (Kg)</p>
         <input
-          className='p-2 bg-white md:col-span-3 md:col-end-5 rounded-r-lg'
+          className="p-2 bg-white md:col-span-3 md:col-end-5 rounded-r-lg"
           type="number"
           step="0.001"
           name="weight"
@@ -149,11 +152,27 @@ function AddProduct() {
           required
         />
 
-        <button 
-            className="bg-yellow-300 md:col-4 py-4 mt-5 md:mt-auto hover:bg-amber-300 rounded-full focus:outline-2 focus:outline-black"
-            type="submit" 
-            formMethod="post">
-            Crear Producto
+        <button
+          className="bg-red-400 py-4 mt-5 rounded-full md:col-3 hover:bg-red-500 focus:outline-2 focus:outline-black"
+          type="button"
+          onClick={() => {
+            const confirmCancel = window.confirm(
+              "¿Seguro que quieres salir?"
+            );
+            if (confirmCancel) {
+              navigate("/");
+            }
+          }}
+        >
+          Cancelar
+        </button>
+
+        <button
+          className="bg-yellow-300 md:col-4 py-4 mt-5 md:mt-auto hover:bg-amber-300 rounded-full focus:outline-2 focus:outline-black"
+          type="submit"
+          formMethod="post"
+        >
+          Crear Producto
         </button>
       </form>
     </div>

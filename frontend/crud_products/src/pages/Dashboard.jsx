@@ -63,7 +63,7 @@ function Dashboard() {
                 <Link to={`/view/${product.id}/`}>
                   <FaEye className='text-[30px] p-[4px] bg-blue-200 hover:bg-blue-300 rounded-lg'></FaEye>
                 </Link>
-                <Link to={`/update/${product.id}/`}>
+                <Link to={`/edit/${product.id}/`}>
                   <FaPencil className='text-[30px] p-[4px] bg-lime-400 hover:bg-lime-500 rounded-lg'></FaPencil>
                 </Link>
                 <button onClick={() => handleDelete(product.id)}>
